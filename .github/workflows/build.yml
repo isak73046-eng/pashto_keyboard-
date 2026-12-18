@@ -6,6 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q pashto_keyboard.zip
+      - name: Add my photo and font
+        run: |
+          if [ -f zahid.jpg ]; then cp zahid.jpg pashto_keyboard/assets/zahid.jpg; fi
+          if [ -f font.ttf ]; then
+            mkdir -p pashto_keyboard/assets/fonts
+            cp font.ttf pashto_keyboard/assets/fonts/app_font.ttf
+            printf '  fonts:\n    - family: AppFont\n      fonts:\n        - asset: assets/fonts/app_font.ttf\n' >> pashto_keyboard/pubspec.yaml
+          fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
